@@ -52,6 +52,7 @@ Kognita is a silent, local-first desktop activity tracker that helps you underst
 
 ## Privacy & Telemetry
 - All data stays local in `kognita_data.db`; when crypto dependencies exist, payloads are also stored with a machine-derived AES-256 key.
+- Where the files live: the release build keeps `kognita_data.db` and `config.json` in `%APPDATA%\Kognita` (next to the `logs` folder); running from source keeps them in the project folder.
 - Sentry error reporting is **off by default**. To enable it, set `settings.enable_sentry_reporting` to `true` in `config.json` and provide `SENTRY_DSN` (and optional `SENTRY_TRACES_SAMPLE_RATE` / `SENTRY_PROFILES_SAMPLE_RATE`).
 - Logs are written to `%APPDATA%\Kognita\logs\kognita.log` with rotation plus stdout so you can debug issues without leaving a terminal open.
 - Set `KOGNITA_LOG_LEVEL=DEBUG` for verbose troubleshooting output.
