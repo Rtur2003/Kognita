@@ -74,6 +74,20 @@ class ActivityTracker:
         except Exception as e:
             logging.error(f"Veritabanına loglama sırasında hata: {e}")
 
+    def _session_end(self, current_process_name, last_process_name, session_start_time):
+        """Biten oturumun bitiş zamanı.
+
+        Boşta durumu ancak eşik (varsayılan 180 sn) dolunca anlaşılır. Önceden
+        bu süre de son uygulamanın kullanımına yazılıyordu: her boşta kalışta
+        o uygulamaya fazladan 3 dakika ekleniyordu. Boşta duruma geçerken
+        oturum, kullanıcının son hareket ettiği anda biter; boşta oturumu da
+        oradan başlar.
+        """
+        now = time.time()
+        if current_process_name == 'idle' and last_process_name != 'idle':
+            return min(now, max(session_start_time, self.last_activity_time))
+        return now
+
     def start_tracking(self):
         """Ana takip döngüsünü başlatır."""
         self._start_listeners()
@@ -93,10 +107,10 @@ class ActivityTracker:
                    (current_process_name == 'idle' and last_process_name != 'idle') or \
                    (current_process_name != 'idle' and last_process_name == 'idle'):
                     
-                    session_end_time = time.time()
+                    session_end_time = self._session_end(current_process_name, last_process_name, session_start_time)
                     self._log_activity(last_process_name, last_window_title, session_start_time, session_end_time)
                     
-                    session_start_time = time.time()
+                    session_start_time = session_end_time
                     last_process_name = current_process_name
                     last_window_title = current_window_title
 
