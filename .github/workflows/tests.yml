@@ -1,0 +1,31 @@
+name: tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      # The tests cover paths, settings and encryption, which need only the
+      # standard library and pycryptodomex; the tray/UI stack is not imported.
+      - name: Install test dependencies
+        run: python -m pip install pytest pycryptodomex
+
+      - name: Run tests
+        run: python -m pytest -q tests

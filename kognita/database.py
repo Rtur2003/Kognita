@@ -24,9 +24,10 @@ except ImportError:
     logging.warning("PyCryptodomeX modülü bulunamadı. Şifreleme devre dışı.")
     CRYPTO_AVAILABLE = False
 
-# Proje kök dizinini belirle
-PROJECT_ROOT = Path(__file__).parent.parent
-DB_FILE = PROJECT_ROOT / "kognita_data.db"
+from .paths import data_file
+
+# Kaynak koddan çalışırken proje klasörü, paketlenmiş sürümde kullanıcı klasörü
+DB_FILE = data_file("kognita_data.db")
 
 # --- Veri Şifreleme Mantığı ---
 def get_encryption_key():

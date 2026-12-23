@@ -5,9 +5,10 @@ import os
 import logging
 from pathlib import Path
 
-# Proje kök dizinini belirle
-PROJECT_ROOT = Path(__file__).parent.parent
-CONFIG_FILE = PROJECT_ROOT / "config.json"
+from .paths import data_file
+
+# Kaynak koddan çalışırken proje klasörü, paketlenmiş sürümde kullanıcı klasörü
+CONFIG_FILE = data_file("config.json")
 
 class ConfigManager:
     """Uygulama yapılandırmasını yönetmek için merkezi bir sınıf."""
